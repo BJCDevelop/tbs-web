@@ -6,8 +6,43 @@ interface TBSLogoProps {
   className?: string;
 }
 
-export function TBSLogo({ variant = 'full', theme = 'dark', className }: TBSLogoProps) {
-  const textColor = theme === 'dark' ? '#F1F1F1' : '#0A1935';
+export function TBSLogo({ variant = 'full', theme = 'light', className }: TBSLogoProps) {
+  // 'light' = logo claro (cream) para fondos oscuros
+  // 'dark'  = logo oscuro (navy) para fondos claros
+  const textColor = theme === 'light' ? '#F1F1F1' : '#0A1935';
+
+  if (variant === 'horizontal') {
+    return (
+      <span
+        className={cn('inline-flex items-center gap-2 leading-none', className)}
+        aria-label="The Blind Spot"
+      >
+        {/* Wordmark */}
+        <span className="inline-flex items-baseline font-display font-black tracking-tight text-xl">
+          <span style={{ color: textColor }}>bl</span>
+          <span
+            className="inline-block bg-tbs-orange rounded-sm mx-px"
+            style={{ width: '0.18em', height: '0.9em', verticalAlign: 'baseline', position: 'relative', top: '0.05em' }}
+            aria-hidden="true"
+          />
+          <span style={{ color: textColor }}>ndsp</span>
+          <span
+            className="inline-block rounded-full bg-tbs-orange mx-px"
+            style={{ width: '0.6em', height: '0.6em', verticalAlign: 'middle' }}
+            aria-hidden="true"
+          />
+          <span style={{ color: textColor }}>t</span>
+        </span>
+        {/* Tagline */}
+        <span
+          className="font-editorial italic text-xs tracking-wide hidden sm:inline"
+          style={{ color: textColor, opacity: 0.5 }}
+        >
+          hr boutique
+        </span>
+      </span>
+    );
+  }
 
   if (variant === 'mark') {
     return (

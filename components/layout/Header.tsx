@@ -38,7 +38,7 @@ export function Header() {
       >
         <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
           <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Logo */}
+            {/* Logo — siempre cream: el header vive sobre secciones navy o transparente sobre navy */}
             <a href="#" aria-label="The Blind Spot — ir al inicio">
               <TBSLogo theme="light" />
             </a>
