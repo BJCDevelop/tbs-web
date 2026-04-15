@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* TBS Brand Colors */
+  --color-tbs-navy:   #0A1935;
+  --color-tbs-orange: #FF6700;
+  --color-tbs-cream:  #F1F1F1;
+  --color-tbs-slate:  #2C3E50;
+  --color-tbs-peach:  #FFA756;
+  --color-tbs-gray:   #343A40;
+  --color-tbs-white:  #F8F9FA;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Fonts */
+  --font-display:  var(--font-league-spartan), sans-serif;
+  --font-editorial: var(--font-crimson-pro), serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Custom type scale */
+  --text-display-2xl: clamp(3rem, 9vw, 9rem);
+  --text-display-2xl--line-height: 0.9;
+  --text-display-2xl--letter-spacing: -0.04em;
+
+  --text-display-xl: clamp(2.5rem, 6vw, 5.5rem);
+  --text-display-xl--line-height: 0.95;
+  --text-display-xl--letter-spacing: -0.03em;
+
+  --text-display-lg: clamp(2rem, 4vw, 3.5rem);
+  --text-display-lg--line-height: 1;
+  --text-display-lg--letter-spacing: -0.02em;
+
+  --text-display-md: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.01em;
+
+  --text-body-lg: 1.25rem;
+  --text-body-lg--line-height: 1.6;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0.15em;
+
+  /* Animations */
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-scroll-pulse: scrollPulse 2s ease-in-out infinite;
+
+  @keyframes marquee {
+    0%   { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(0.3); transform-origin: top; }
+    50%       { transform: scaleY(1);   transform-origin: top; }
   }
 }
 
+/* CSS custom properties for brand colors (for non-Tailwind usage) */
+:root {
+  --tbs-navy:   #0A1935;
+  --tbs-orange: #FF6700;
+  --tbs-cream:  #F1F1F1;
+  --tbs-slate:  #2C3E50;
+  --tbs-peach:  #FFA756;
+  --tbs-gray:   #343A40;
+  --tbs-white:  #F8F9FA;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-display);
+  background-color: var(--tbs-cream);
+  color: var(--tbs-navy);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--tbs-orange);
+  color: var(--tbs-cream);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--tbs-navy);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--tbs-orange);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tbs-peach);
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--tbs-orange);
+  outline-offset: 2px;
 }

@@ -1,0 +1,72 @@
+import { TBSLogo } from '@/components/logo/TBSLogo';
+import { site } from '@/content/site';
+
+const navLinks = [
+  { label: 'Manifiesto',  href: '#manifiesto' },
+  { label: 'Alianzas',    href: '#alianzas' },
+  { label: 'Metodología', href: '#metodologia' },
+  { label: 'Resultados',  href: '#resultados' },
+  { label: 'Contacto',    href: '#contacto' },
+];
+
+export function Footer() {
+  return (
+    <footer className="bg-tbs-navy text-tbs-cream py-16 md:py-20">
+      <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+          {/* Col 1: Logo + quote */}
+          <div className="flex flex-col gap-6">
+            <TBSLogo variant="horizontal" theme="light" />
+            <p className="font-editorial italic text-tbs-cream/70 text-body-lg leading-relaxed max-w-xs">
+              &ldquo;Demostrando que el camino más seguro hacia el éxito es invertir en su gente.&rdquo;
+            </p>
+          </div>
+
+          {/* Col 2: Nav */}
+          <nav aria-label="Footer navigation" className="flex flex-col gap-3">
+            <p className="text-caption uppercase tracking-widest text-tbs-orange font-700 mb-2">Navegación</p>
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-tbs-cream/70 hover:text-tbs-cream transition-colors duration-200 text-body"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Col 3: Contact */}
+          <div className="flex flex-col gap-3">
+            <p className="text-caption uppercase tracking-widest text-tbs-orange font-700 mb-2">Contacto</p>
+            <a
+              href={`mailto:${site.contact.email}`}
+              className="text-tbs-cream/70 hover:text-tbs-cream transition-colors duration-200 text-body"
+            >
+              {site.contact.email}
+            </a>
+            <a
+              href="https://instagram.com/theblindspot.hr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-tbs-cream/70 hover:text-tbs-cream transition-colors duration-200 text-body"
+            >
+              {site.contact.instagram}
+            </a>
+            <p className="text-tbs-cream/50 text-body">{site.contact.location}</p>
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="mt-12 pt-8 border-t border-tbs-cream/10 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-tbs-cream/40 text-caption">
+            © 2026 The Blind Spot · All rights reserved · Built with care.
+          </p>
+          <p className="text-tbs-cream/20 text-caption">
+            theblindspothr.com
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

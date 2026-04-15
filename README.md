@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Blind Spot — Demo Web
 
-## Getting Started
+Demo navegable del sitio one-page para **The Blind Spot (TBS)**, consultora boutique de RRHH con sede en Caracas, Venezuela. Fundada por Kevin Machado y Valentina Pereira.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router) · **TypeScript** strict
+- **Tailwind CSS v4** — configuración custom en `globals.css`
+- **Framer Motion** — animaciones de entrada, parallax, formulario
+- **React Hook Form + Zod** — formulario conversacional con validación
+- **Lucide React** — íconos
+
+## Correr en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Abre http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Build para producción
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy en Vercel
 
-## Learn More
+```bash
+vercel deploy
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Variables de entorno
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copiar `.env.example` a `.env.local` y completar los valores:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable            | Descripción                                   |
+|---------------------|-----------------------------------------------|
+| `RESEND_API_KEY`    | API key de Resend para envío de emails        |
+| `RESEND_FROM_EMAIL` | Email remitente verificado en Resend          |
+| `RESEND_TO_EMAIL`   | Email donde llegan los formularios            |
 
-## Deploy on Vercel
+## TODOs antes de entregar al cliente
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Integrar Resend en `/app/api/contact/route.ts` (esperando API key + dominio)
+- [ ] Reemplazar placeholders de galería con fotos reales del cliente
+- [ ] Validar todo el copy con Kevin y Valentina
+- [ ] Actualizar número de WhatsApp en `components/ui/WhatsAppFloat.tsx`
+- [ ] Confirmar URL de Instagram
+- [ ] Logo SVG oficial cuando el cliente lo provea
