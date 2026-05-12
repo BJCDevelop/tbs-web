@@ -7,7 +7,7 @@ export const site = {
     {
       name: 'Kevin Machado',
       role: 'Co-founder & Strategic Partner',
-      quote: 'La cultura no es lo que escribís en la pared. Es lo que tolerás cada lunes.',
+      quote: 'La cultura no es lo que escribes en la pared. Es lo que toleras cada lunes.',
     },
     {
       name: 'Valentina Pereira',

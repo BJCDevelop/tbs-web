@@ -9,7 +9,7 @@ export function ContactForm() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           {/* Left: copy */}
           <div>
-            <SectionLabel label="05 / EL FILTRO ESTRATÉGICO" />
+            <SectionLabel label="06 / EL FILTRO ESTRATÉGICO" />
 
             <h2 className="font-display font-black text-display-xl text-tbs-cream mb-6 leading-tight">
               Esto{' '}
@@ -20,7 +20,7 @@ export function ContactForm() {
             </h2>
 
             <p className="font-editorial italic text-body-lg text-tbs-navy/80 max-w-md">
-              Contanos qué te trae por aquí. Kevin o Valentina te van a escribir en menos de 24 horas.
+              Cuéntanos qué te trae por aquí. Kevin o Valentina te escribirán en menos de 24 horas.
             </p>
           </div>
 

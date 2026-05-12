@@ -3,9 +3,9 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { OrangeDot } from '@/components/ui/OrangeDot';
 
-const words = ['WHERE', 'OTHERS', 'SEE'];
-const line2 = ['PROCESSES'];
-const line3 = ['WE', 'SEE', 'PEOPLE'];
+const words = ['Where', 'others', 'see'];
+const line2 = ['processes'];
+const line3 = ['We', 'see', 'people'];
 
 function WordReveal({ text, delay = 0, large = false }: { text: string; delay?: number; large?: boolean }) {
   const prefersReduced = useReducedMotion();
@@ -29,6 +29,7 @@ export function Hero() {
     <section
       id="inicio"
       className="relative min-h-screen bg-tbs-navy text-tbs-cream flex flex-col justify-center overflow-hidden"
+      style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 40%, #0f2447 0%, #0A1935 60%)' }}
     >
       {/* Horizon line animation */}
       <motion.div
@@ -50,7 +51,7 @@ export function Hero() {
         </motion.p>
 
         {/* Tagline */}
-        <h1 className="font-display font-black text-display-2xl leading-none mb-8" aria-label="WHERE OTHERS SEE PROCESSES. WE SEE PEOPLE.">
+        <h1 className="font-display font-black text-display-xl leading-none mb-8" aria-label="Where others see processes. We see people.">
           <div className="block">
             {words.map((w) => {
               const d = (wordIndex++) * 0.15 + 0.3;

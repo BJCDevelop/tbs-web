@@ -48,4 +48,12 @@ Copiar `.env.example` a `.env.local` y completar los valores:
 - [ ] Validar todo el copy con Kevin y Valentina
 - [ ] Actualizar número de WhatsApp en `components/ui/WhatsAppFloat.tsx`
 - [ ] Confirmar URL de Instagram
-- [ ] Logo SVG oficial cuando el cliente lo provea
+- [ ] Reemplazar textos legales placeholder en `/privacidad` y `/terminos`
+
+## Mejoras futuras (pendientes de definición o material del cliente)
+
+- [ ] Cursor tipo linterna: efecto que revela "puntos ciegos" al hover
+- [ ] Sección interactiva: calculadora de inversión en tiempo (propuesta de Valentina)
+- [ ] Testimonios en video: reactivar sección cuando los videos estén listos (~1 mes)
+- [ ] Integración Notion CRM: volcar leads del formulario a base de datos Notion
+- [ ] Animación de chat WhatsApp simulada en sección de contacto

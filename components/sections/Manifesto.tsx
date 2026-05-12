@@ -2,6 +2,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 import { OrangeDot } from '@/components/ui/OrangeDot';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 import { site } from '@/content/site';
+import { Play } from 'lucide-react';
 
 export function Manifesto() {
   return (
@@ -26,6 +27,18 @@ export function Manifesto() {
           </h2>
         </RevealOnScroll>
 
+        {/* TODO: Reemplazar con video real cuando el cliente lo envíe.
+            El video debería ser formato horizontal (16:9), adaptado de contenido
+            existente de redes sociales de TBS. */}
+        <RevealOnScroll delay={0.05}>
+          <div className="aspect-video w-full max-w-4xl mx-auto rounded-2xl bg-tbs-navy/10 flex items-center justify-center mb-16">
+            <div className="text-center">
+              <Play className="w-16 h-16 text-tbs-orange mx-auto mb-4" />
+              <p className="text-tbs-navy/50 text-sm">Video institucional — próximamente</p>
+            </div>
+          </div>
+        </RevealOnScroll>
+
         {/* Body — 2 columns on desktop */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 mb-24">
           <RevealOnScroll delay={0.15}>
@@ -48,11 +61,11 @@ export function Manifesto() {
               <p>
                 <strong className="text-tbs-navy font-800">Nosotros atacamos los puntos ciegos.</strong>{' '}
                 Los que estancan tu negocio sin que te des cuenta. Los que tu equipo no te dice.
-                Los que vos mismo no querés ver.
+                Los que tú mismo no quieres ver.
               </p>
               <p>
                 No somos una agencia de reclutamiento. Somos el socio estratégico que te
-                devuelve el control. Para que vuelvas a hacer lo que mejor sabés hacer: dirigir.
+                devuelve el control. Para que vuelvas a hacer lo que mejor sabes hacer: dirigir.
               </p>
             </div>
           </RevealOnScroll>

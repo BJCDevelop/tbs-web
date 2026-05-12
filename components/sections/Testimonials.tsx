@@ -1,3 +1,6 @@
+// DESACTIVADO TEMPORALMENTE — El cliente planea reactivar esta sección
+// cuando tenga testimonios reales en video (estimado: ~1 mes desde abril 2026).
+// Para reactivar: agregar <Testimonials /> en app/page.tsx y el link "Resultados" en Header.
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { OrangeDot } from '@/components/ui/OrangeDot';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';

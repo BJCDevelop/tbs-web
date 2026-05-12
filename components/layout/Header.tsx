@@ -3,13 +3,12 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { TBSLogo } from '@/components/logo/TBSLogo';
+import Image from 'next/image';
 
 const navLinks = [
   { label: 'Manifiesto',  href: '#manifiesto' },
   { label: 'Alianzas',    href: '#alianzas' },
   { label: 'Metodología', href: '#metodologia' },
-  { label: 'Resultados',  href: '#resultados' },
 ];
 
 export function Header() {
@@ -38,9 +37,8 @@ export function Header() {
       >
         <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
           <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Logo — siempre cream: el header vive sobre secciones navy o transparente sobre navy */}
             <a href="#" aria-label="The Blind Spot — ir al inicio">
-              <TBSLogo theme="light" />
+              <Image src="/logo/Recurso_319.png" alt="The Blind Spot" height={36} width={180} className="h-8 md:h-9 w-auto" />
             </a>
 
             {/* Desktop nav */}

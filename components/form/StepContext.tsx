@@ -59,7 +59,7 @@ export function StepContext({ companySize, urgency, onChangeSize, onChangeUrgenc
   return (
     <div className="flex flex-col gap-10">
       <h3 className="font-display font-800 text-display-md text-tbs-navy">
-        Contanos un poco más
+        Cuéntanos un poco más
       </h3>
       <RadioGroup
         label="¿Cuántas personas tiene tu empresa?"

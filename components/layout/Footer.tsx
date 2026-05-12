@@ -1,11 +1,10 @@
-import { TBSLogo } from '@/components/logo/TBSLogo';
+import Image from 'next/image';
 import { site } from '@/content/site';
 
 const navLinks = [
   { label: 'Manifiesto',  href: '#manifiesto' },
   { label: 'Alianzas',    href: '#alianzas' },
   { label: 'Metodología', href: '#metodologia' },
-  { label: 'Resultados',  href: '#resultados' },
   { label: 'Contacto',    href: '#contacto' },
 ];
 
@@ -16,7 +15,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
           {/* Col 1: Logo + quote */}
           <div className="flex flex-col gap-6">
-            <TBSLogo variant="horizontal" theme="light" />
+            <Image src="/logo/Recurso_316.png" alt="The Blind Spot" height={120} width={300} className="w-48 h-auto" />
             <p className="font-editorial italic text-tbs-cream/70 text-body-lg leading-relaxed max-w-xs">
               &ldquo;Demostrando que el camino más seguro hacia el éxito es invertir en su gente.&rdquo;
             </p>
@@ -62,9 +61,13 @@ export function Footer() {
           <p className="text-tbs-cream/40 text-caption">
             © 2026 The Blind Spot · All rights reserved · Built with care.
           </p>
-          <p className="text-tbs-cream/20 text-caption">
-            theblindspothr.com
-          </p>
+          <div className="flex items-center gap-4">
+            <a href="/privacidad" className="text-tbs-cream/40 hover:text-tbs-cream/70 text-caption transition-colors duration-200">Privacidad</a>
+            <span className="text-tbs-cream/20 text-caption">·</span>
+            <a href="/terminos" className="text-tbs-cream/40 hover:text-tbs-cream/70 text-caption transition-colors duration-200">Términos</a>
+            <span className="text-tbs-cream/20 text-caption">·</span>
+            <p className="text-tbs-cream/20 text-caption">theblindspothr.com</p>
+          </div>
         </div>
       </div>
     </footer>

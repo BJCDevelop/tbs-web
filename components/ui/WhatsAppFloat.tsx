@@ -26,13 +26,13 @@ export function WhatsAppFloat() {
             href="https://wa.me/584000000000" // TODO: Reemplazar con número real del cliente
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Chateá con nosotros por WhatsApp"
+            aria-label="Chatea con nosotros por WhatsApp"
             className="flex items-center justify-center w-14 h-14 rounded-full bg-tbs-orange shadow-lg hover:scale-110 transition-transform duration-200"
           >
             <MessageCircle className="w-6 h-6 text-tbs-cream" />
           </a>
           <div className="absolute bottom-full right-0 mb-2 px-3 py-1.5 bg-tbs-navy text-tbs-cream text-caption whitespace-nowrap rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-            Chateá con nosotros
+            Chatea con nosotros
           </div>
         </motion.div>
       )}

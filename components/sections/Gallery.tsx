@@ -18,7 +18,7 @@ export function Gallery() {
     <section id="metodologia" className="bg-tbs-cream text-tbs-navy py-32 md:py-48">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <RevealOnScroll>
-          <SectionLabel label="03 / METODOLOGÍA EN ACCIÓN" />
+          <SectionLabel label="04 / METODOLOGÍA EN ACCIÓN" />
         </RevealOnScroll>
 
         <RevealOnScroll delay={0.1}>
