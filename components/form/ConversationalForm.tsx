@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { motion, AnimatePresence } from 'framer-motion';
+import { site } from '@/content/site';
 import { contactSchema, type ContactFormData } from '@/lib/schemas';
 import { StepPainPoint } from './StepPainPoint';
 import { StepContext } from './StepContext';
@@ -22,6 +23,7 @@ export function ConversationalForm() {
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const [sendError, setSendError] = useState('');
 
   const {
     register,
@@ -32,9 +34,14 @@ export function ConversationalForm() {
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
-      painPoint: '',
+      painPoint: undefined,
       companySize: undefined,
       urgency: undefined,
+      name: '',
+      role: '',
+      company: '',
+      email: '',
+      phone: '',
     },
   });
 
@@ -59,16 +66,21 @@ export function ConversationalForm() {
   };
 
   const onSubmit = async (data: ContactFormData) => {
+    setSendError('');
     try {
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        setSendError(typeof body?.error === 'string' ? body.error : 'No pudimos enviar tu mensaje.');
+        return;
+      }
       setSubmitted(true);
     } catch {
-      // fail silently in demo
-      setSubmitted(true);
+      setSendError('No pudimos enviar tu mensaje.');
     }
   };
 
@@ -99,8 +111,8 @@ export function ConversationalForm() {
         >
           {step === 0 && (
             <StepPainPoint
-              value={painPoint}
-              onChange={(v) => setValue('painPoint', v)}
+              value={painPoint ?? ''}
+              onChange={(v) => setValue('painPoint', v as ContactFormData['painPoint'])}
             />
           )}
           {step === 1 && (
@@ -117,6 +129,13 @@ export function ConversationalForm() {
         </motion.div>
       </AnimatePresence>
 
+      {sendError && (
+        <p className="mt-8 text-red-600 text-body" role="alert">
+          {sendError} También puedes escribirnos a{' '}
+          <a href={`mailto:${site.contact.email}`} className="underline">{site.contact.email}</a>.
+        </p>
+      )}
+
       {/* Navigation */}
       <div className="mt-10 flex items-center justify-between">
         {step > 0 ? (
@@ -132,7 +151,9 @@ export function ConversationalForm() {
         )}
 
         {step < TOTAL_STEPS - 1 ? (
+          // Las key evitan que React reutilice el botón: el clic en «Siguiente» enviaba el formulario.
           <button
+            key="next"
             type="button"
             onClick={goNext}
             disabled={!canAdvance()}
@@ -142,6 +163,7 @@ export function ConversationalForm() {
           </button>
         ) : (
           <button
+            key="submit"
             type="submit"
             disabled={isSubmitting}
             className="px-8 py-4 bg-tbs-navy text-tbs-cream font-display font-800 text-body-lg hover:bg-tbs-slate transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tbs-navy"
