@@ -37,6 +37,11 @@ export function ConversationalForm() {
       painPoint: undefined,
       companySize: undefined,
       urgency: undefined,
+      name: '',
+      role: '',
+      company: '',
+      email: '',
+      phone: '',
     },
   });
 
@@ -146,7 +151,9 @@ export function ConversationalForm() {
         )}
 
         {step < TOTAL_STEPS - 1 ? (
+          // Las key evitan que React reutilice el botón: el clic en «Siguiente» enviaba el formulario.
           <button
+            key="next"
             type="button"
             onClick={goNext}
             disabled={!canAdvance()}
@@ -156,6 +163,7 @@ export function ConversationalForm() {
           </button>
         ) : (
           <button
+            key="submit"
             type="submit"
             disabled={isSubmitting}
             className="px-8 py-4 bg-tbs-navy text-tbs-cream font-display font-800 text-body-lg hover:bg-tbs-slate transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tbs-navy"
